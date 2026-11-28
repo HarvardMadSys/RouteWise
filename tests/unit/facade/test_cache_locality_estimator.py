@@ -68,6 +68,17 @@ class TestCacheLocalityEstimator:
         est.record("a", "prefix_X", cached_tokens=100, input_tokens=100, now=clock.now)
         assert est.estimate("a", "prefix_X", -5, clock.now) == 0
 
+    def test_estimate_clamps_negative_age_after_miss(self) -> None:
+        clock = DeterministicClock()
+        est = _CacheLocalityEstimator(ttl_sec=300.0)
+        est.record("a", "prefix_X", cached_tokens=90, input_tokens=100, now=clock.now)
+        est.record("a", "prefix_X", cached_tokens=0, input_tokens=100, now=clock.now)
+
+        at_observation = est.estimate("a", "prefix_X", 100, clock.now)
+        assert at_observation == 27
+        # A clock that steps backwards must not inflate decayed confidence.
+        assert est.estimate("a", "prefix_X", 100, 0.0) == at_observation
+
     def test_invalidate_specific(self) -> None:
         clock = DeterministicClock()
         est = _CacheLocalityEstimator(ttl_sec=300.0)

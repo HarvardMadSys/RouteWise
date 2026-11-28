@@ -19,8 +19,7 @@ from threading import Lock
 class _CacheLocalityEvidence:
     """Blended cache-reuse evidence for a provider+affinity pair.
 
-    This is NOT authoritative cache state. It records what was observed
-    for one specific completed attempt. After a miss the entry holds
+    This is NOT authoritative cache state. After a miss the entry holds
     blended state: the last positive observation's cached tokens and
     timestamp, scaled down by the accumulated confidence penalty.
     """
@@ -81,9 +80,9 @@ class _CacheLocalityEstimator:
         - ``cached_tokens > 0``: positive evidence that reusable prefix state
           exists for this provider+affinity pair.
         - ``cached_tokens == 0``: negative evidence -- reuse was not observed.
-          Repeated misses degrade confidence but do not immediately delete
-          evidence (transient cache eviction is possible). A subsequent hit
-          restores confidence.
+          Repeated misses degrade confidence; an entry whose effective
+          confidence falls below the minimum threshold is deleted, while a
+          subsequent hit restores confidence.
 
         Callers must distinguish ``0`` (provider explicitly reported no reuse)
         from ``None`` (no authoritative cache-use observation was available).
