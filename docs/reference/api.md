@@ -179,15 +179,19 @@ rw.Tuning(
 )
 ```
 
-`Tuning` is immutable. `hedge_target` is the required combined success
-probability and must be in `(0, 1]`. `penalty_ms` is the pre-first-token health
-failure penalty; `window_min` is the observation window; `cooldown_sec` and
-`cooldown_after` control cooldowns; `hedge_min_samples` gates hedge evaluation;
-and `exploration_lease_sec` limits an in-flight cold-start lease.
+| Parameter & default | Description |
+| --- | --- |
+| `hedge_target=0.99` | Required combined success probability in `(0, 1]` when evaluating a backup |
+| `penalty_ms=60_000.0` | Pre-first-token health failure penalty recorded in the latency profile |
+| `window_min=15.0` | Sliding observation window in minutes |
+| `cooldown_sec=30.0` | Cooldown duration in seconds after consecutive health failures |
+| `cooldown_after=3` | Consecutive health failures before entering cooldown |
+| `hedge_min_samples=5` | Minimum current TTFT samples required to evaluate hedging |
+| `exploration_lease_sec=60.0` | Lease duration in seconds for an in-flight cold-start exploration |
 
-Durations are finite and non-negative, except `penalty_ms`, `window_min`, and
-`exploration_lease_sec`, which must be positive. Counts are positive integers.
-Invalid values raise `ValidationError`.
+`Tuning` is immutable. Durations are finite and non-negative, except
+`penalty_ms`, `window_min`, and `exploration_lease_sec`, which must be positive.
+Counts are positive integers. Invalid values raise `ValidationError`.
 
 ### `Router`
 
@@ -278,14 +282,17 @@ Returns a deeply immutable snapshot. Invalid clock output raises
 `Decision` is returned by `route`; applications do not construct it. Its
 read-only properties are:
 
-- `provider: str`: selected primary provider.
-- `weights: Mapping[str, float]`: immutable mixture weights.
-- `expected_cost_usd: float`: expected primary-attempt cost.
-- `expected_latency_ms: float | None`: expected latency when available.
-- `checkpoints_ms: tuple[float, ...]`: hedge evaluation times.
-- `state: str`: logical request state.
-- `primary: Attempt` and `backups: tuple[Attempt, ...]`: attempt handles.
-- `trace: Mapping[str, object]`: immutable routing metadata.
+| Property | Type | Description |
+| --- | --- | --- |
+| `provider` | `str` | Selected primary provider |
+| `weights` | `Mapping[str, float]` | Immutable mixture weights |
+| `expected_cost_usd` | `float` | Expected primary-attempt cost |
+| `expected_latency_ms` | `float \| None` | Expected latency when available |
+| `checkpoints_ms` | `tuple[float, ...]` | Hedge evaluation times |
+| `state` | `str` | Logical request state |
+| `primary` | `Attempt` | Primary attempt handle |
+| `backups` | `tuple[Attempt, ...]` | Offered backup attempt handles |
+| `trace` | `Mapping[str, object]` | Immutable routing metadata |
 
 Primary-attempt reporting methods delegate to `decision.primary`:
 

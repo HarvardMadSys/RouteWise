@@ -1,9 +1,13 @@
 <p align="center">
-  <img
-    src="https://raw.githubusercontent.com/HarvardMadSys/RouteWise/main/docs/assets/harvard-seas-wordmark.png"
-    alt="Harvard John A. Paulson School of Engineering and Applied Sciences"
-    width="270"
-  >
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/harvard-seas-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="docs/assets/harvard-seas.svg">
+    <img
+      src="https://raw.githubusercontent.com/HarvardMadSys/RouteWise/main/docs/assets/harvard-seas-wordmark.png"
+      alt="Harvard John A. Paulson School of Engineering and Applied Sciences"
+      width="270"
+    >
+  </picture>
 </p>
 
 <h1 align="center">RouteWise</h1>
@@ -11,7 +15,7 @@
 <p align="center">
   <strong>Latency–Cost Optimization for Multi-Provider LLM Routing</strong>
   <br>
-  <sub>Learn from recent outcomes. Route each request. Hedge selectively.</sub>
+  <sub>Learn from recent outcomes · Route each request · Hedge selectively</sub>
 </p>
 
 <p align="center">
@@ -21,8 +25,9 @@
 </p>
 
 <p align="center">
+  <a href="https://2027.eurosys.org/"><img alt="EuroSys '27" src="https://img.shields.io/badge/EuroSys-'27-A51C30?style=flat-square"></a>
   <a href="https://pypi.org/project/llm-routewise/"><img alt="PyPI" src="https://img.shields.io/pypi/v/llm-routewise?style=flat-square&amp;label=PyPI&amp;color=A51C30"></a>
-  <a href="https://harvardmadsys.github.io/RouteWise/"><img alt="Documentation" src="https://img.shields.io/badge/docs-latest-A51C30?style=flat-square"></a>
+  <a href="https://harvardmadsys.github.io/RouteWise/"><img alt="Documentation" src="https://img.shields.io/badge/docs-latest-0E7C7B?style=flat-square"></a>
   <a href="https://github.com/HarvardMadSys/RouteWise/actions/workflows/package.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/HarvardMadSys/RouteWise/package.yml?branch=main&amp;style=flat-square&amp;label=CI"></a>
   <a href="https://pypi.org/project/llm-routewise/"><img alt="Python versions" src="https://img.shields.io/pypi/pyversions/llm-routewise?style=flat-square&amp;color=4B5563"></a>
   <a href="https://github.com/HarvardMadSys/RouteWise/blob/main/LICENSE"><img alt="MIT License" src="https://img.shields.io/pypi/l/llm-routewise?style=flat-square&amp;color=4B5563"></a>
@@ -30,7 +35,7 @@
 </p>
 
 <p align="center">
-  <a href="docs/paper/routewise.pdf">Paper PDF</a>
+  <a href="https://harvardmadsys.github.io/RouteWise/paper/routewise.pdf">Paper PDF</a>
   ·
   <a href="https://harvardmadsys.github.io/RouteWise/">Documentation</a>
   ·
@@ -40,11 +45,15 @@
 </p>
 
 <p align="center">
-  <img
-    src="https://raw.githubusercontent.com/HarvardMadSys/RouteWise/main/docs/assets/routewise-routing-hero.svg"
-    alt="RouteWise adaptive routing loop: request, RouteWise cost and latency policy, decision, application dispatch, and outcome feedback"
-    width="1000"
-  >
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/routewise-routing-hero-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="docs/assets/routewise-routing-hero.svg">
+    <img
+      src="https://raw.githubusercontent.com/HarvardMadSys/RouteWise/main/docs/assets/routewise-routing-hero.svg"
+      alt="RouteWise adaptive routing loop: request, RouteWise cost and latency policy, decision, application dispatch, and outcome feedback"
+      width="1000"
+    >
+  </picture>
 </p>
 
 RouteWise is a dependency-free Python library for cost-aware,
@@ -62,15 +71,13 @@ environment remain self-contained.
 > incompatible project. Install the `llm-routewise` distribution and import
 > the `llm_routewise` package for HarvardMadSys RouteWise.
 
-## News
-
-- **August 2026:** Our paper, *RouteWise: Latency–Cost Optimization for
-  Multi-Provider LLM Routing*, has been accepted to
-  [EuroSys 2027](https://2027.eurosys.org/)! 🎉
-
 ## Paper
 
-[Download PDF](docs/paper/routewise.pdf?raw=true)
+**[RouteWise: Latency–Cost Optimization for Multi-Provider LLM Routing](https://harvardmadsys.github.io/RouteWise/paper/routewise.pdf)** · [EuroSys '27](https://2027.eurosys.org/)
+<br>
+Muxin Tian, Haoran Ni, Yiyan Zhai, Yangsun Park, and Juncheng Yang
+<br>
+[Paper PDF](https://harvardmadsys.github.io/RouteWise/paper/routewise.pdf) · [ACM DOI](https://doi.org/10.1145/3842654.3848534) · [Artifact (`eurosys27-ae`)](https://github.com/HarvardMadSys/RouteWise/tree/eurosys27-ae)
 
 ## Installation
 
@@ -182,4 +189,4 @@ If you use RouteWise in your research, please cite [our paper](https://doi.org/1
 
 ## License
 
-Code: [MIT](LICENSE). Paper: CC BY 4.0.
+Code: [MIT](https://github.com/HarvardMadSys/RouteWise/blob/main/LICENSE). Paper: CC BY 4.0.
