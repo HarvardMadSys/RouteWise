@@ -2,12 +2,14 @@
 
 `harvard-seas.svg` is the official Harvard John A. Paulson School of
 Engineering and Applied Sciences logo used to identify the project's research
-affiliation. `harvard-seas-wordmark.png` is a faithful rasterization of the
-same artwork on a white background so it remains legible in light and dark
-interfaces. The artwork itself must remain unmodified.
+affiliation. `harvard-seas-dark.svg` places the same unmodified vector artwork
+on a softly rounded white surface for dark interfaces, and
+`harvard-seas-wordmark.png` is a raster fallback on a white background. The
+insignia and wordmark artwork itself must remain unmodified.
 
-`routewise-routing-hero.svg` is original RouteWise project artwork. It does
-not incorporate or modify any Harvard insignia.
+`routewise-routing-hero.svg`, `routewise-routing-hero-dark.svg`, `logo.svg`,
+and `favicon.svg` are original RouteWise project artwork. They do not
+incorporate or modify any Harvard insignia.
 
 Harvard names and insignia are not licensed under this repository's MIT
 License. Their use is subject to the

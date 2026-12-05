@@ -1,3 +1,8 @@
+---
+hide:
+  - navigation
+---
+
 # RouteWise
 
 **Latency–Cost Optimization for Multi-Provider LLM Routing**
@@ -6,6 +11,9 @@ RouteWise is a dependency-free Python library that decides which LLM API
 provider should serve each request. Your application supplies provider prices,
 dispatches the returned attempt, and reports the outcome so RouteWise can learn
 from it.
+
+![RouteWise adaptive routing loop](assets/routewise-routing-hero.svg){ .rw-hero-light }
+![RouteWise adaptive routing loop](assets/routewise-routing-hero-dark.svg){ .rw-hero-dark }
 
 <div class="grid cards" markdown>
 
@@ -27,11 +35,11 @@ from it.
 
     [:octicons-arrow-right-24: Python API](reference/api.md)
 
--   :material-fence: **API boundaries**
+-   :material-file-document-outline: **EuroSys '27 paper**
 
-    What the library does not do, stated explicitly.
+    Latency–cost formulation, smart hedging, and evaluation.
 
-    [:octicons-arrow-right-24: Boundaries](guide/boundaries.md)
+    [:octicons-arrow-right-24: Paper PDF](paper/routewise.pdf)
 
 </div>
 

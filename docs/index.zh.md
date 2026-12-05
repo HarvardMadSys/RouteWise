@@ -1,9 +1,17 @@
+---
+hide:
+  - navigation
+---
+
 # RouteWise
 
 **面向多供应商 LLM 路由的延迟–成本优化**
 
 RouteWise 是一个零运行时依赖的 Python 库，用于决定每一次 LLM API 请求应该发给哪个供应商。
 应用提供供应商价格、负责派发返回的尝试，并回报结果，RouteWise 据此学习。
+
+![RouteWise 自适应路由闭环](assets/routewise-routing-hero.svg){ .rw-hero-light }
+![RouteWise 自适应路由闭环](assets/routewise-routing-hero-dark.svg){ .rw-hero-dark }
 
 <div class="grid cards" markdown>
 
@@ -25,11 +33,11 @@ RouteWise 是一个零运行时依赖的 Python 库，用于决定每一次 LLM 
 
     [:octicons-arrow-right-24: Python API](reference/api.md)
 
--   :material-fence: **能力边界**
+-   :material-file-document-outline: **EuroSys '27 论文**
 
-    明确列出这个库不做什么。
+    延迟–成本建模、智能对冲机制与完整实验评估。
 
-    [:octicons-arrow-right-24: 能力边界](guide/boundaries.md)
+    [:octicons-arrow-right-24: 论文 PDF](paper/routewise.pdf)
 
 </div>
 

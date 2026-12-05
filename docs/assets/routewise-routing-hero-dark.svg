@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" role="img" aria-labelledby="title description">
+  <title id="title">How RouteWise makes and learns from routing decisions</title>
+  <desc id="description">A request enters RouteWise. Cost and latency layers produce a provider decision with optional hedge checkpoints. The application dispatches the primary provider and may dispatch a backup after calling hedge_now. Reported outcomes update RouteWise.</desc>
+  <defs>
+    <clipPath id="frame-clip">
+      <rect x="2" y="2" width="1196" height="316" rx="20"/>
+    </clipPath>
+    <filter id="card-shadow" x="-10%" y="-12%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#000000" flood-opacity="0.28"/>
+    </filter>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1L9 5L0 9Z" fill="#8b96a8"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1L9 5L0 9Z" fill="#39bfb8"/>
+    </marker>
+  </defs>
+
+  <g clip-path="url(#frame-clip)">
+    <rect x="2" y="2" width="1196" height="316" rx="20" fill="#12161f"/>
+    <rect x="2" y="2" width="1196" height="5" fill="#a51c30"/>
+  </g>
+  <rect x="2" y="2" width="1196" height="316" rx="20" fill="none" stroke="#2d3542" stroke-width="1.5"/>
+
+  <g font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+    <text x="36" y="38" fill="#8b96a8" font-size="12.5" font-weight="600" letter-spacing="1.6">ADAPTIVE ROUTING LOOP</text>
+
+    <g filter="url(#card-shadow)">
+      <rect x="36" y="96" width="160" height="112" rx="16" fill="#181e29" stroke="#333d4d" stroke-width="1.5"/>
+      <circle cx="60" cy="122" r="12" fill="#222a38" stroke="#384456" stroke-width="1.2"/>
+      <path d="M56.5 118.5L61 122L56.5 125.5M62.5 125.5H65.5" fill="none" stroke="#cbd5e1" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="80" y="127" fill="#e6edf3" font-size="15" font-weight="700">Request</text>
+      <line x1="52" y1="143" x2="180" y2="143" stroke="#283140" stroke-width="1.2"/>
+      <text x="52" y="166" fill="#cbd5e1" font-size="13.5" font-weight="500">input tokens</text>
+      <text x="52" y="188" fill="#8b96a8" font-size="13.5">cached estimate</text>
+
+      <rect x="240" y="58" width="332" height="188" rx="18" fill="#181e29" stroke="#d2384c" stroke-width="2"/>
+      <circle cx="268" cy="86" r="12" fill="#b8253b"/>
+      <path d="M262 86H265.5M265.5 86C268.5 86 268.5 82 271.5 82H274M265.5 86C268.5 86 268.5 90 271.5 90H274" fill="none" stroke="#ffffff" stroke-width="1.7" stroke-linecap="round"/>
+      <text x="288" y="92" fill="#f0f4f8" font-size="18.5" font-weight="700">RouteWise</text>
+      <rect x="424" y="74" width="130" height="24" rx="12" fill="#2b1820" stroke="#6b2734" stroke-width="1"/>
+      <text x="489" y="90" text-anchor="middle" fill="#f47c8d" font-size="10.5" font-weight="700" letter-spacing="0.6">IN-PROCESS POLICY</text>
+
+      <rect x="258" y="110" width="296" height="54" rx="12" fill="#22171e" stroke="#632633" stroke-width="1.3"/>
+      <circle cx="282" cy="137" r="11" fill="#b8253b"/>
+      <path d="M282 130.5V143.5M285 133.2C285 131.9 283.7 131.2 282 131.2C280.3 131.2 279 131.9 279 133.3C279 136.1 285 135.8 285 139.1C285 140.6 283.7 141.5 282 141.5C280.3 141.5 279 140.6 279 139.3" fill="none" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round"/>
+      <text x="302" y="133" fill="#f8b4be" font-size="12.5" font-weight="700" letter-spacing="0.6">COST LAYER</text>
+      <text x="302" y="151" fill="#b6c2d2" font-size="13">request cost · tunable budget</text>
+
+      <rect x="258" y="174" width="296" height="54" rx="12" fill="#22171e" stroke="#632633" stroke-width="1.3"/>
+      <circle cx="282" cy="201" r="11" fill="#b8253b"/>
+      <path d="M276.5 195.5V205.5H287.5" fill="none" stroke="#ffffff" stroke-opacity="0.7" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M277.8 204.2C280.8 204.2 280.8 196.8 286.8 196.8" fill="none" stroke="#ffffff" stroke-width="1.7" stroke-linecap="round"/>
+      <text x="302" y="197" fill="#f8b4be" font-size="12.5" font-weight="700" letter-spacing="0.6">LATENCY LAYER</text>
+      <text x="302" y="215" fill="#b6c2d2" font-size="13">rolling TTFT · tail checkpoints</text>
+
+      <rect x="616" y="90" width="176" height="124" rx="16" fill="#132428" stroke="#2ea9a8" stroke-width="1.7"/>
+      <circle cx="642" cy="118" r="12" fill="#178a89"/>
+      <path d="M636 118H639.5M639.5 118C642.5 118 642.5 114 645.5 114H648M639.5 118C642.5 118 642.5 122 645.5 122H648" fill="none" stroke="#ffffff" stroke-width="1.7" stroke-linecap="round"/>
+      <text x="662" y="123" fill="#99f6e4" font-size="13.5" font-weight="700" letter-spacing="0.8">DECISION</text>
+      <line x1="632" y1="141" x2="776" y2="141" stroke="#1e4449" stroke-width="1.2"/>
+      <circle cx="638" cy="162" r="4" fill="#39bfb8"/>
+      <text x="650" y="166" fill="#e6edf3" font-size="13.5" font-weight="600">primary provider</text>
+      <circle cx="638" cy="186" r="4" fill="#39bfb8" fill-opacity="0.48"/>
+      <text x="650" y="190" fill="#94b8b8" font-size="13.5">hedge checkpoints</text>
+
+      <rect x="836" y="90" width="144" height="124" rx="16" fill="#181e29" stroke="#333d4d" stroke-width="1.5"/>
+      <circle cx="862" cy="118" r="12" fill="#222a38" stroke="#384456" stroke-width="1.2"/>
+      <path d="M859.5 114.5L856 118L859.5 121.5M864.5 114.5L868 118L864.5 121.5" fill="none" stroke="#cbd5e1" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="882" y="123" fill="#e6edf3" font-size="14.5" font-weight="700">Your app</text>
+      <line x1="852" y1="141" x2="964" y2="141" stroke="#283140" stroke-width="1.2"/>
+      <text x="852" y="166" fill="#cbd5e1" font-size="13" font-weight="500">owns network I/O</text>
+      <text x="852" y="190" fill="#8b96a8" font-size="13">clients · credentials</text>
+
+      <rect x="1018" y="72" width="146" height="68" rx="14" fill="#181e29" stroke="#3b4759" stroke-width="1.5"/>
+      <circle cx="1041" cy="106" r="9.5" fill="#178a89"/>
+      <path d="M1037 106L1040 109L1045.5 103" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="1058" y="102" fill="#e6edf3" font-size="13.5" font-weight="700">Primary</text>
+      <text x="1058" y="121" fill="#8b96a8" font-size="12.5">provider API</text>
+
+      <rect x="1018" y="164" width="146" height="68" rx="14" fill="#141923" stroke="#475569" stroke-width="1.4" stroke-dasharray="5 4"/>
+      <circle cx="1041" cy="198" r="9.5" fill="#222a38" stroke="#475569" stroke-width="1.3"/>
+      <path d="M1041 193.5V198L1044.5 200" fill="none" stroke="#cbd5e1" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="1058" y="194" fill="#cbd5e1" font-size="13" font-weight="700">Optional backup</text>
+      <text x="1058" y="213" fill="#8b96a8" font-size="12">after hedge_now()</text>
+    </g>
+
+    <g fill="none" stroke="#8b96a8" stroke-width="2" stroke-linecap="round" marker-end="url(#arrow-slate)">
+      <path d="M202 152H231"/>
+      <path d="M578 152H607"/>
+      <path d="M798 152H827"/>
+      <path d="M980 134C996 134 998 106 1010 106"/>
+    </g>
+    <path d="M980 170C996 170 998 198 1010 198" fill="none" stroke="#8b96a8" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="5 5" marker-end="url(#arrow-slate)"/>
+
+    <path d="M908 214V282H406V255" fill="none" stroke="#39bfb8" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#arrow-teal)"/>
+    <rect x="577" y="269" width="160" height="26" rx="13" fill="#12161f" stroke="#256f6e" stroke-width="1.3"/>
+    <text x="657" y="286" text-anchor="middle" fill="#4fd1c5" font-size="11.5" font-weight="700" letter-spacing="0.8">REPORT OUTCOMES</text>
+  </g>
+</svg>

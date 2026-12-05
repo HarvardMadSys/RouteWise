@@ -16,6 +16,7 @@ validation:
 
 theme:
   name: material
+  logo: assets/logo.svg
   favicon: assets/favicon.svg
   palette:
     - media: "(prefers-color-scheme: light)"
@@ -45,7 +46,6 @@ theme:
     text: Inter
     code: JetBrains Mono
   icon:
-    logo: material/call-split
     repo: fontawesome/brands/github
 
 extra_css:
@@ -91,6 +91,7 @@ plugins:
           name: 简体中文
           build: true
           nav_translations:
+            Home: 首页
             User Guide: 使用指南
             Installation: 安装
             Core concepts: 核心概念
