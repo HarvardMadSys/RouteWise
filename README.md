@@ -40,11 +40,15 @@
 </p>
 
 <p align="center">
-  <img
-    src="https://raw.githubusercontent.com/HarvardMadSys/RouteWise/main/docs/assets/routewise-routing-hero.svg"
-    alt="RouteWise adaptive routing loop: request, RouteWise cost and latency policy, decision, application dispatch, and outcome feedback"
-    width="1000"
-  >
+  <picture>
+    <source media="(max-width: 640px)" srcset=".github/assets/routewise-architecture-compact.png">
+    <source srcset=".github/assets/routewise-architecture.png">
+    <img
+      src="https://raw.githubusercontent.com/HarvardMadSys/RouteWise/main/.github/assets/routewise-architecture.png"
+      alt="RouteWise adaptive routing loop: request, RouteWise cost and latency policy, decision, application dispatch, and outcome feedback"
+      width="1000"
+    >
+  </picture>
 </p>
 
 RouteWise is a dependency-free Python library for cost-aware,
