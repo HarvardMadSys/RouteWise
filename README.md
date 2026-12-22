@@ -1,9 +1,12 @@
 <p align="center">
-  <img
-    src="https://raw.githubusercontent.com/HarvardMadSys/RouteWise/main/docs/assets/harvard-seas-wordmark.png"
-    alt="Harvard John A. Paulson School of Engineering and Applied Sciences"
-    width="270"
-  >
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/assets/harvard-seas-wordmark-dark.png">
+    <img
+      src="https://raw.githubusercontent.com/HarvardMadSys/RouteWise/main/docs/assets/harvard-seas-wordmark.png"
+      alt="Harvard John A. Paulson School of Engineering and Applied Sciences"
+      width="270"
+    >
+  </picture>
 </p>
 
 <h1 align="center">RouteWise</h1>
@@ -41,6 +44,8 @@
 
 <p align="center">
   <picture>
+    <source media="(prefers-color-scheme: dark) and (max-width: 640px)" srcset=".github/assets/routewise-architecture-compact-dark.png">
+    <source media="(prefers-color-scheme: dark)" srcset=".github/assets/routewise-architecture-dark.png">
     <source media="(max-width: 640px)" srcset=".github/assets/routewise-architecture-compact.png">
     <source srcset=".github/assets/routewise-architecture.png">
     <img
